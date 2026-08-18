@@ -13,13 +13,11 @@ func EvaluateDispatchFitsVessel(ctx Context) (Result, error) {
 		return Result{}, fault.New(fault.CodeInvalid, "policy.dispatch_capacity", "capacity cannot be negative")
 	}
 	manifestTotal := int64(0)
-	for index, value := range ctx.Values {
+	for _, value := range ctx.Values {
 		if value < 0 {
 			return Result{}, fault.New(fault.CodeInvalid, "policy.dispatch_capacity", "manifest quantity cannot be negative")
 		}
-		if index < len(ctx.Values)-1 {
-			manifestTotal += value
-		}
+		manifestTotal += value
 	}
 	total := ctx.Used + ctx.Requested + manifestTotal
 	if total > ctx.Capacity {
